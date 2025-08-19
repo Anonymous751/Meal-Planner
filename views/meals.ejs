@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>🍽️ Meal Planner</title>
+    <link rel="stylesheet" href="/css/mealsList.css" />
+  </head>
+  <body>
+    <h1>🍽️ Meal Planner</h1>
+
+    <p style="text-align: center">
+      <a href="/meals/add">➕ Add New Meal</a>
+    </p>
+
+    <% if (meals.length === 0) { %>
+    <p style="text-align: center">No meals added yet.</p>
+    <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Calories</th>
+          <th>Ingredients</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% meals.forEach(meal => { %>
+        <tr>
+          <td><%= meal.type %></td>
+          <td><%= meal.name %></td>
+          <td><%= meal.calories %> cal</td>
+          <td><%= meal.ingredients.join(", ") %></td>
+          <td>
+            <a class="edit-btn" href="/meals/edit/<%= meal._id %>">✏️ Edit</a>
+            <form
+              action="/meals/delete/<%= meal._id %>"
+              method="POST"
+              style="display: inline"
+            >
+              <button class="delete" type="submit">🗑️ Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </body>
+</html>

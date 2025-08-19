@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Meal 🍽️</title>
+    <link rel="stylesheet" href="/css/add-meal.css" />
+  </head>
+  <body>
+    <h1>🌟 Add a New Meal</h1>
+    <a href="/meals">⬅️ Back to Meal List</a>
+
+    <div class="container">
+      <form action="/meals/add" method="POST">
+        <div>
+          <label for="name">🍔 Meal Name:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter meal name"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="type">🍴 Meal Type:</label>
+          <select id="type" name="type" required>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="calories">🔥 Calories:</label>
+          <input
+            type="number"
+            id="calories"
+            name="calories"
+            placeholder="Enter calories"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="ingredients">🥗 Ingredients (comma-separated):</label>
+          <input
+            type="text"
+            id="ingredients"
+            name="ingredients"
+            placeholder="e.g., rice, chicken, spices"
+            required
+          />
+        </div>
+
+        <div>
+          <button type="submit">➕ Add Meal</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

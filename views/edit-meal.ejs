@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Meal</title>
+  <link rel="stylesheet" href="/css/edit-meal.css">
+</head>
+<body>
+  <h1 style="text-align:center;">✏️ Edit Meal</h1>
+
+  <form action="/meals/edit/<%= meal._id %>" method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="<%= meal.name %>" required>
+
+    <label for="type">Type:</label>
+    <select id="type" name="type" required>
+      <option value="Breakfast" <%= meal.type === 'Breakfast' ? 'selected' : '' %>>Breakfast</option>
+      <option value="Lunch" <%= meal.type === 'Lunch' ? 'selected' : '' %>>Lunch</option>
+      <option value="Dinner" <%= meal.type === 'Dinner' ? 'selected' : '' %>>Dinner</option>
+    </select>
+
+    <label for="calories">Calories:</label>
+    <input type="number" id="calories" name="calories" value="<%= meal.calories %>" required>
+
+    <label for="ingredients">Ingredients (comma separated):</label>
+    <input type="text" id="ingredients" name="ingredients" value="<%= meal.ingredients.join(', ') %>" required>
+
+    <button type="submit">Update Meal</button>
+  </form>
+
+  <a class="back-link" href="/meals">⬅️ Back to Meals</a>
+</body>
+</html>
